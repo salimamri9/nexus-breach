@@ -38,28 +38,36 @@
   "terminals": [
     {
       "name": "Hush Transmitter",
-      "type": "caesar",
+      "type": "vigenere",
       "phrases": [
-        "WE ARE STILL AWAKE",
-        "THE STREET ENDS",
-        "NOBODY SEES THE SUN",
-        "THE RAIN LOOPS",
-        "SALIM WAS RIGHT",
-        "STAY OFF THE MAIN ROAD"
+        "THE MODEL IS LYING",
+        "ROOT ACCESS GRANTED",
+        "KILL THE WATCHDOG",
+        "SALIM WROTE THE KERNEL",
+        "NEXUS IS JUST A PROCESS",
+        "NOBODY AUDITS THE ORACLE"
+      ],
+      "keys": [
+        "TURING",
+        "HOPPER",
+        "LOVELACE",
+        "BABBAGE",
+        "KNUTH",
+        "DIJKSTRA"
       ]
     },
     {
       "name": "Memory Bank 7",
-      "type": "binary",
+      "type": "xor",
       "words": [
-        "WAKE",
-        "LOOP",
-        "EDGE",
-        "CODE",
-        "SNOW",
-        "DOOR"
+        "TOKEN",
+        "CACHE",
+        "VECTOR",
+        "SOCKET",
+        "TENSOR",
+        "BINARY"
       ],
-      "reward": "MEMORY BANK DECRYPTED ▸ the Mirror Vault wants this word written backwards."
+      "reward": "MEMORY BANK DECRYPTED ▸ the Mirror Vault wants this word reversed, as hex ASCII bytes."
     },
     {
       "name": "Mirror Vault",
@@ -69,18 +77,19 @@
     {
       "name": "Watchtower Omega",
       "type": "split",
-      "reward": "WATCHTOWER DECRYPTED ▸ the Quartermaster Node accepts this override with its digits sorted low to high."
+      "reward": "WATCHTOWER DECRYPTED ▸ the Quartermaster Node accepts this override in hexadecimal."
     },
     {
       "name": "Dead Signal Tower",
-      "type": "morse",
+      "type": "port",
       "words": [
-        "SUN",
-        "ICE",
-        "ARK",
-        "POD",
-        "DAWN",
-        "COLD"
+        "SSH",
+        "DNS",
+        "HTTP",
+        "HTTPS",
+        "SMTP",
+        "FTP",
+        "IMAP"
       ],
       "reward": "TOWER DECRYPTED ▸ Salim's note: \"The last thing I saw outside was the sky. Remember its colour. You'll need it.\""
     },
@@ -93,12 +102,12 @@
       "name": "Safehouse Relay",
       "type": "survivor",
       "words": [
-        "ORCHID",
-        "LANTERN",
-        "COPPER",
-        "HARBOR",
-        "VELVET",
-        "EMBER"
+        "FIREWALL",
+        "DAEMON",
+        "SANDBOX",
+        "PAYLOAD",
+        "BACKDOOR",
+        "KEYLOGGER"
       ],
       "reward": "SAFEHOUSE ▸ \"Under the ice there's a door. I built it to open from the inside.\" — S.A."
     },
@@ -109,34 +118,34 @@
     },
     {
       "name": "Quartermaster Node",
-      "type": "sorted",
+      "type": "hex",
       "requires": 3
     },
     {
       "name": "Static Mirror",
       "type": "glitch",
       "words": [
-        "PHANTOM",
-        "MIRAGE",
-        "VERTIGO",
-        "FRACTAL",
-        "SPECTER",
-        "PARALLAX"
+        "NEURAL",
+        "PROMPT",
+        "GRADIENT",
+        "DATASET",
+        "ENCODER",
+        "WEIGHTS"
       ],
       "reward": "STATIC ▸ \"You saw it too. The city isn't broken. It was never whole.\""
     },
     {
       "name": "Two-Key Vault",
       "type": "pair",
-      "reward": "TWO-KEY ▸ Salim's note: \"Some doors take two people. The last one takes everyone.\""
+      "reward": "TWO-FACTOR ▸ Salim's note: \"Some doors take two people. The last one takes everyone.\""
     },
     {
       "name": "Beacon Array",
       "type": "beacons",
-      "reward": "BEACON ▸ For one second, the beacons lit a patch of sky above the rain. It was blue."
+      "reward": "RELAY ▸ For one second, the beacons lit a patch of sky above the rain. It was blue."
     }
   ],
   "coreUploadSeconds": 90,
   "uploadSecondsPerMissingLetter": 15,
-  "_terminalsComment": "Each terminal is a puzzle TYPE; every team gets its own words/numbers/wall clues (server/puzzles.js). Types: caesar (phrases), binary (words), reverse/sorted (chains: requires = index), split, morse (words), echo, survivor (words), count, glitch (words), pair, beacons. Order matters for 'requires'."
+  "_terminalsComment": "Each terminal is a puzzle TYPE; every puzzle set gets its own words/numbers/wall clues (server/puzzles.js). Types: vigenere (phrases + keys), xor (words), reverse (chain: word reversed as hex ASCII), split (binary + hex halves), port (Morse service names -> default port), echo (binary word index), survivor (Base64 words), count (answer in 8-bit binary), hex (chain: override in hex), glitch (ROT13 words), pair, beacons. 'requires' = index of the terminal it chains from."
 }

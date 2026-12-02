@@ -21,7 +21,7 @@ const SOLO_PAIR_MS = 20000;
 const FRIEND_GRACE_MS = 90000;
 const SQUAD_GRACE_MS = 600000;                     // an empty squad lives this long before it's retired                     // a squad a player starts is held for their friends this long                        // a squad of one: arm the console, then reach the terminal in time
 const BEACON_R = 2.4 * PX, RUN_MS = 75000, RUN_MS_SOLO = 120000, RUN_CD = 20000;   // a squad of one gets longer
-const CLUE_COUNT = { caesar: 1, split: 2, morse: 2 };
+const CLUE_COUNT = { vigenere: 1, xor: 1, split: 2, port: 2 };
 
 const SENT = { patrol: 3.2 * PX, chase: 6.6 * PX, range: 22 * PX, cone: 0.55, close: 3 * PX, capture: 1.5 * PX, loseMs: 3500, r: 0.6 * PX, chaseView: 40 * PX };
 const MOVE_FLAGS = { moving: 1, sprint: 2, crouch: 4, light: 8 };
@@ -627,7 +627,7 @@ export class Game {
           if (who) {
             run.idx++;
             this.noise(b.x, b.y, 30 * PX, now);
-            this.io.to(`team:${team.id}`).emit('objective', { type: 'beacon', idx: run.idx, by: who.name, x: b.x, y: b.y });
+            this.io.to(`team:${team.id}`).emit('objective', { type: 'beacon', idx: run.idx, of: run.beacons.length, by: who.name, x: b.x, y: b.y });
             if (run.idx >= run.beacons.length) { team.run = null; if (!team.hacked.has(run.id)) this.solve(team, this.terminals[run.id], who, now); }
             else this.emitTeam(team);
           }

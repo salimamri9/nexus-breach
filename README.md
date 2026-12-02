@@ -36,16 +36,18 @@ The sprites in `public/assets/sprites` are baked from the 3D models in `art-src/
 2. In `/admin`, press **Start hunt**. The countdown runs and the city unlocks.
 3. **Terminals** (12) hide inside ruined buildings across the districts. Each one cracked gives the team one letter of the exit code.
    - **There are 4 puzzle sets** (different words, numbers and wall clues, generated from the match seed in `server/puzzles.js`); every squad is dealt one at random, spread evenly. Letter order is different for every squad, so copying answers gets you little.
-   - **Most answers can only be found in the game world**, not on Google:
-     - **Caesar / Morse / split codes**: the key or half of the code is sprayed on a wall in another sector.
-     - **Binary**, then the **Mirror Vault** chain (the same word reversed); **split code**, then the **Quartermaster** chain (digits sorted).
-     - **Echo quote**: "the 15th word of the Echo titled …": find that Echo in the city and read it.
-     - **Survivor password**: a named survivor knows it; find them (they move between hideouts) and talk to them.
-     - **Count**: how many tarp-covered cars are parked in sector X? Go there and count.
-     - **Glitch word**: the password only flashes on your screen when the simulation glitches (act II onward, or soon after you open the terminal).
+   - **Most answers can only be found in the game world**, and every puzzle is IT / AI themed:
+     - **Vigenère broadcast** (Hush Transmitter): decrypt a message; the key (a computing pioneer: TURING, HOPPER, KNUTH…) is sprayed on a wall in another sector.
+     - **XOR dump** (Memory Bank 7): hex bytes XORed with a one-byte key written in binary on a wall; decode to an ASCII word. Then the **Mirror Vault** chain: that word reversed, as hex ASCII bytes.
+     - **Split override** (Watchtower Omega): a 4-digit code whose halves are on two walls, one in binary and one in hex. Then the **Quartermaster** chain: the whole code converted to hexadecimal.
+     - **Port number** (Dead Signal Tower): a Morse pattern and its key are on two walls; it spells a service (SSH, DNS, HTTPS…) and the answer is its default TCP port.
+     - **Echo index**: "the password is words[0b1101] of the Echo titled …": find that Echo and count from zero.
+     - **Survivor password**: a named survivor knows it, but only in Base64; find them (they move between hideouts), talk to them and decode it.
+     - **Count**: how many tarp-covered cars are parked in sector X? Go there, count, and enter it as 8-bit binary.
+     - **Glitch word**: an AI term flashes in ROT13 when the simulation glitches (act II onward, or soon after you open the terminal).
    - **Teamwork challenges** have no keyboard:
-     - **Two-key vault**: one player at the terminal and another at its second console (marked on the map) for 3 seconds together. A squad of one plays it solo: step on the console to arm it, then reach the terminal within 20 s.
-     - **Beacon relay**: press START, then touch three beacons in order within 75 seconds (120 s for a squad of one; any squad member); a failed run recharges for 20 s.
+     - **Two-factor vault**: one player at the terminal and another at its second console (marked on the map) for 3 seconds together. A squad of one plays it solo: step on the console to arm it, then reach the terminal within 20 s.
+     - **Packet relay**: press START, then touch four beacons in order within 75 seconds (120 s for a squad of one; any squad member); a failed run recharges for 20 s.
    - **Letters come out scrambled**, so the team knows which letters it has but not where they go.
    - **Wrong answers lock that player out** for 3s, then 6s, 12s and so on, up to 48s (half for Hackers). **Cracking a terminal is loud:** nearby drones come to investigate.
 4. With 8 or more letters, a team can enter the code at the **Nexus Core** in the centre (`The sky is blue` works; a wrong code locks the team out for 45 s). The right code starts an **upload of 90 s plus 15 s for every letter the squad hasn't cracked** (`coreUploadSeconds`, `uploadSecondsPerMissingLetter`; 150 s with 8 letters). The code is the same for everyone, so an overheard phrase works, but it costs time, and cracking more terminals mid-upload speeds it up. It only runs while **more of that squad stands inside the Core ring than any single rival squad**; otherwise it stalls. NEXUS answers with a purge on the Core, waves of drones, and the Hush at 50%. Other teams can rush in to contest it, and several teams can upload at once.

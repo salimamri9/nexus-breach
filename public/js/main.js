@@ -282,7 +282,7 @@ socket.on('roster', (d) => {
 function syncObjectives() {
   const t = S.team, list = [];
   for (const [id, x, y] of t?.consoles || []) if (!t.hacked.includes(id)) list.push({ key: `c${id}`, kind: 'console', x, y, color: '#ffb02e', label: 'second console' });
-  if (t?.run) { const b = t.run.beacons[t.run.idx]; if (b) list.push({ key: `b${t.run.id}`, kind: 'beacon', x: b.x, y: b.y, color: '#3dff8a', label: `beacon ${t.run.idx + 1}/3` }); }
+  if (t?.run) { const b = t.run.beacons[t.run.idx]; if (b) list.push({ key: `b${t.run.id}`, kind: 'beacon', x: b.x, y: b.y, color: '#3dff8a', label: `beacon ${t.run.idx + 1}/${t.run.beacons.length}` }); }
   S.objectives = list;
   renderer.setObjectives(list);
 }
@@ -309,7 +309,7 @@ socket.on('objective', (o) => {
   else if (o.type === 'beacon') {
     renderer.ring(o.x, o.y, 120, PAL.green, 1); renderer.burst(o.x, o.y, PAL.green, 30, 220, 0.8);
     sfx.play('success');
-    hud.toast(o.idx >= 3 ? `${o.by} lit the last beacon!` : `${o.by} lit beacon ${o.idx}/3. Next one is on your map: GO!`);
+    hud.toast(o.idx >= (o.of || 4) ? `${o.by} lit the last beacon!` : `${o.by} lit beacon ${o.idx}/${o.of || 4}. Next one is on your map: GO!`);
   } else if (o.type === 'runFail') { sfx.play('fail'); hud.toast('The beacon run timed out. The array needs 20 seconds to recharge.', 4000); }
 });
 
