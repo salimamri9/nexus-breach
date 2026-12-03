@@ -381,6 +381,7 @@ export class Game {
     on('screen', () => { socket.join('screen'); socket.emit('screenInit', this.screenInit()); });
     on('admin:auth', (d, ack) => this.onAdminAuth(socket, d, ack));
     on('admin:cmd', (d, ack) => this.onAdminCmd(socket, d, ack));
+    on('leave', (d, ack) => this.onLeave(socket, ack));
     on('disconnect', () => this.onDisconnect(socket));
     if (process.env.NEXUS_DEBUG) {
       on('debug:tp', (d) => {
@@ -449,6 +450,19 @@ export class Game {
     ack({ ok: true, init: this.initPayload(p) });
     this.io.emit('roster', { upsert: [this.playerMeta(p)] });
     if (p.isNew) { p.isNew = false; this.event(`${p.name} joined squad ${this.teams[p.team].name}`, this.teams[p.team].color, 'join'); this.emitScores(); }
+  }
+
+  // a player quits for good (to pick another squad or class): their squad keeps what they earned
+  onLeave(socket, ack) {
+    const p = this.playerOf(socket);
+    if (!p) return ack?.({ ok: false });
+    const team = this.teams[p.team];
+    socket.leave(`team:${p.team}`);
+    socket.data.pid = null;
+    this.removePlayer(p);
+    this.event(`${p.name} left squad ${team.name}`, team.color, 'join');
+    this.emitScores();
+    ack?.({ ok: true });
   }
 
   onDisconnect(socket) {

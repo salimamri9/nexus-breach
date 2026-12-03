@@ -149,6 +149,29 @@ socket.on('connect', () => {
     showIntro(false);
   }
 });
+// leave the hunt (wrong squad or class): the server drops this player, the browser forgets them, the join menu comes back
+const leaveBtn = document.getElementById('btn-leave');
+const LEAVE_LABEL = leaveBtn?.textContent;
+let leaveArmedUntil = 0;
+leaveBtn?.addEventListener('click', () => {
+  if (Date.now() > leaveArmedUntil) {
+    leaveArmedUntil = Date.now() + 4000;
+    leaveBtn.classList.add('armed');
+    leaveBtn.textContent = 'Click again to leave';
+    setTimeout(() => { if (Date.now() >= leaveArmedUntil) { leaveBtn.classList.remove('armed'); leaveBtn.textContent = LEAVE_LABEL; } }, 4100);
+    return;
+  }
+  leaveBtn.disabled = true;
+  let gone = false;
+  const done = () => {
+    if (gone) return;
+    gone = true;
+    try { localStorage.removeItem('nexus_token'); localStorage.removeItem('nexus_join'); } catch {}
+    location.reload();
+  };
+  socket.emit('leave', {}, done);
+  setTimeout(done, 2000);
+});
 socket.on('disconnect', () => { if (started) document.getElementById('conn-status').classList.remove('hidden'); });
 socket.on('kicked', () => {
   try { localStorage.removeItem('nexus_token'); } catch {}

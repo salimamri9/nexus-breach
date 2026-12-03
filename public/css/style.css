@@ -142,6 +142,11 @@ body.flash-breach::after { content: ''; position: fixed; inset: 0; pointer-event
 .help-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 16px 0; border-bottom: 1px solid var(--line); }
 .help-tabs button { background: none; border: 1px solid transparent; border-bottom: none; color: var(--dim); font: inherit; font-size: 13px; letter-spacing: 0.08em; padding: 7px 12px; cursor: pointer; }
 .help-tabs button:hover { color: #fff; }
+.help-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+#btn-leave { background: none; border: 1px solid var(--red); color: var(--red); font: inherit; font-size: 12px; letter-spacing: 0.08em; padding: 7px 12px; cursor: pointer; }
+#btn-leave:hover { background: rgba(255,42,74,0.12); }
+#btn-leave.armed { background: var(--red); color: #fff; }
+#btn-leave:disabled { opacity: 0.6; cursor: default; }
 .help-tabs button.on { color: var(--cyan); border-color: var(--line); background: rgba(34,225,255,0.06); }
 .help-body { font-size: 14px; line-height: 1.55; }
 .help-body ol, .help-body ul { padding-left: 20px; margin: 6px 0; }
