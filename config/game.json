@@ -1,12 +1,12 @@
 {
   "title": "NEXUS BREACH",
-  "durationMinutes": 50,
+  "durationMinutes": 40,
   "countdownSeconds": 10,
   "squadSize": 4,
   "maxSquads": 32,
-  "sentinels": 45,
+  "sentinels": 38,
   "caches": 140,
-  "coreMinFragments": 8,
+  "coreMinFragments": 7,
   "coreLockoutSeconds": 45,
   "passphrase": "THESKYISBLUE",
   "teams": [
@@ -145,7 +145,7 @@
       "reward": "RELAY ▸ For one second, the beacons lit a patch of sky above the rain. It was blue."
     }
   ],
-  "coreUploadSeconds": 90,
-  "uploadSecondsPerMissingLetter": 15,
+  "coreUploadSeconds": 75,
+  "uploadSecondsPerMissingLetter": 10,
   "_terminalsComment": "Each terminal is a puzzle TYPE; every puzzle set gets its own words/numbers/wall clues (server/puzzles.js). Types: vigenere (phrases + keys), xor (words), reverse (chain: word reversed as hex ASCII), split (binary + hex halves), port (Morse service names -> default port), echo (binary word index), survivor (Base64 words), count (answer in 8-bit binary), hex (chain: override in hex), glitch (ROT13 words), pair, beacons. 'requires' = index of the terminal it chains from."
 }

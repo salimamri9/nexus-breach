@@ -12,7 +12,7 @@ export const INTERACT_R = 2.6 * PX;
 export const CORE_INTERACT_R = 9 * PX;
 
 // Movement speeds in px/s
-export const SPEED = { crouch: 2.0 * PX, walk: 2.6 * PX, jog: 5.8 * PX, sprint: 8.8 * PX };
+export const SPEED = { crouch: 2.0 * PX, walk: 2.8 * PX, jog: 6.3 * PX, sprint: 8.8 * PX };
 
 export const T = {
   ROAD: 0, SIDEWALK: 1, FLOOR: 2, RUBBLE: 3, GRASS: 4, BASE: 5, CORE: 6, MUD: 7, YARD: 8,

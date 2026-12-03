@@ -11,7 +11,7 @@ const NET_MS = 80;
 const SCREEN_MS = 200;
 const ADMIN_MS = 1000;
 const VIEW_R = 170 * PX;
-const DISCOVER_R = 12 * PX;
+const DISCOVER_R = 18 * PX;
 const GRAFFITI_R = 7 * PX;
 const DRONE_EYE = 4;          // metres: walls at least this tall block a drone's view
 const PURGE_AFTER_MS = 15 * 60 * 1000;
@@ -23,9 +23,9 @@ const SQUAD_GRACE_MS = 600000;                     // an empty squad lives this 
 const BEACON_R = 2.4 * PX, RUN_MS = 75000, RUN_MS_SOLO = 120000, RUN_CD = 20000;   // a squad of one gets longer
 const CLUE_COUNT = { vigenere: 1, xor: 1, split: 2, port: 2 };
 
-const SENT = { patrol: 3.2 * PX, chase: 6.6 * PX, range: 22 * PX, cone: 0.55, close: 3 * PX, capture: 1.5 * PX, loseMs: 3500, r: 0.6 * PX, chaseView: 40 * PX };
+const SENT = { patrol: 3.2 * PX, chase: 6.6 * PX, range: 19 * PX, cone: 0.55, close: 3 * PX, capture: 1.5 * PX, loseMs: 3000, r: 0.6 * PX, chaseView: 40 * PX };
 const MOVE_FLAGS = { moving: 1, sprint: 2, crouch: 4, light: 8 };
-const SCORE = { hack: 100, firstHack: 50, cache: 2, cacheCap: 40, caught: -40, hint: -60, breach: [1000, 650, 400, 250, 150, 100] };
+const SCORE = { hack: 100, firstHack: 50, cache: 2, cacheCap: 40, caught: -40, hint: -40, breach: [1000, 650, 400, 250, 150, 100] };
 const HEAR = { sprint: 20 * PX, jog: 6 * PX };       // how far drones hear footsteps
 const STAMINA = { drain: 6, regen: 8 };  // seconds to empty / refill (classes override, see CLASSES)
 const BATTERY = { life: 240, baseCharge: 8, cell: 0.25 };
@@ -209,7 +209,16 @@ export class Game {
     t.byMatch = byMatch;
     t.createdAt = Date.now();
     t.code = `${t.name}-${10 + Math.floor(Math.random() * 90)}`;
+    if (this.phase === 'playing') this.revealStarterTerminals(t);
     return t;
+  }
+
+  // every squad starts with the terminals nearest its base on the map, so the first minutes go on hacking, not wandering
+  revealStarterTerminals(t, n = 2) {
+    const sp = this.world.spawns[t.base], c = sp[Math.floor(sp.length / 2)];
+    const near = this.terminals.slice().sort((a, b) => dist2(a, c) - dist2(b, c)).slice(0, n);
+    for (const term of near) t.knownTerminals.add(term.id);
+    this.emitTeam(t);
   }
   // solo players: fill the fullest open squad that still has a seat, else start a new open one
   findSquad(except = null) {
@@ -571,9 +580,9 @@ export class Game {
     const guess = norm(d.answer);
     const correct = (term.inst[team.variant].answers || []).some((a) => norm(a) === guess);
     if (!correct) {
-      // each wrong guess doubles the lockout: 3s, 6s, 12s … up to 48s
+      // each wrong guess doubles the lockout: 3s, 6s, 12s, up to 24s
       lock.fails++;
-      lock.until = now + Math.min(48000, 3000 * 2 ** (lock.fails - 1)) * (p.cls === 'hacker' ? 0.5 : 1);
+      lock.until = now + Math.min(24000, 3000 * 2 ** (lock.fails - 1)) * (p.cls === 'hacker' ? 0.5 : 1);
       return ack({ ok: true, correct: false, lockUntil: lock.until });
     }
     ack({ ok: true, correct: true, ...this.solve(team, term, p, now) });
@@ -986,6 +995,7 @@ export class Game {
 
     if (this.phase === 'countdown' && now >= this.startAt) {
       this.phase = 'playing';
+      for (const t of this.teams) if (t.active) this.revealStarterTerminals(t);
       this.io.emit('phase', this.phaseInfo());
       this.event('THE HUNT IS LIVE. Find the terminals. Breach the Core.', '#22e1ff', 'phase');
       this.living.onPhase('playing');

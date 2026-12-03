@@ -139,8 +139,8 @@
       <section data-tab="goal" hidden>
         <ol>
           <li><b>Crack terminals.</b> There are 12. Each gives your squad <b>one letter</b> of the passphrase, scrambled.</li>
-          <li><b>Reach the Nexus Core</b> in the centre with <b>at least 8 letters</b> and enter the phrase. A wrong guess locks your squad out of the Core for <b>45 s</b>.</li>
-          <li><b>Hold the ring.</b> The right phrase starts an upload: <b>90 s with all 12 letters, +15 s for every letter you're missing</b> (150 s with 8). Cracking more terminals during the upload speeds it up.</li>
+          <li><b>Reach the Nexus Core</b> in the centre with <b>at least 7 letters</b> and enter the phrase. A wrong guess locks your squad out of the Core for <b>45 s</b>.</li>
+          <li><b>Hold the ring.</b> The right phrase starts an upload: <b>75 s with all 12 letters, +10 s for every letter you're missing</b> (125 s with 7). Cracking more terminals during the upload speeds it up.</li>
           <li>It only runs while <b>more of your squad</b> stands inside the 14 m ring than <b>any single rival squad</b>. Tied or outnumbered: it pauses. Nobody inside: it pauses. Progress is never lost.</li>
           <li>NEXUS fights back: a purge on the Core, drone waves every 6 s, more at 25 / 50 / 75 %, and the Hush at 50 %.</li>
           <li><b>The first finished upload wins and ends the game.</b> Everyone else is ranked by points. If time runs out, the highest score wins.</li>
@@ -152,7 +152,7 @@
           <tr><td>Supply drop</td><td>+75</td></tr>
           <tr><td>New echo</td><td>+5</td></tr>
           <tr><td>Supply cache</td><td>+2 (max 40 per squad)</td></tr>
-          <tr><td>Hint</td><td>−60 (free for Hackers)</td></tr>
+          <tr><td>Hint</td><td>−40 (free for Hackers)</td></tr>
           <tr><td>Caught by a drone</td><td>−40</td></tr>
         </table>
       </section>
@@ -166,9 +166,9 @@
         </ul>
         <h3>Rules</h3>
         <table class="help-keys">
-          <tr><td>Finding one</td><td>Terminals within 12 m appear on your squad's map</td></tr>
-          <tr><td>Wrong answer</td><td>You're locked out of that terminal for 3 s, then 6, 12, 24, up to 48 s (half for Hackers)</td></tr>
-          <tr><td>Hint</td><td>−60 points for your squad (free for Hackers)</td></tr>
+          <tr><td>Finding one</td><td>Terminals within 18 m appear on your squad's map. Your squad starts with the 2 nearest its base already marked</td></tr>
+          <tr><td>Wrong answer</td><td>You're locked out of that terminal for 3 s, then 6, 12, up to 24 s (half for Hackers)</td></tr>
+          <tr><td>Hint</td><td>−40 points for your squad (free for Hackers)</td></tr>
           <tr><td>Cracking one</td><td>Loud: drones within 50 m come to look</td></tr>
           <tr><td>Answers</td><td>Capitals, spaces and punctuation don't matter</td></tr>
         </table>
@@ -177,11 +177,11 @@
         <h3>Drones</h3>
         <table class="help-keys">
           <tr><td>Patrol / chase speed</td><td>3.2 m/s / 6.6 m/s (faster than jogging, slower than sprinting)</td></tr>
-          <tr><td>Sight</td><td>22 m in their searchlight cone, 3 m all around. Walls block it</td></tr>
+          <tr><td>Sight</td><td>19 m in their searchlight cone, 3 m all around. Walls block it</td></tr>
           <tr><td>Seen from less far</td><td>Standing still: half · crouched: −40 % · flashlight off: −20 % · in a blackout: −45 %</td></tr>
           <tr><td>Seen from further</td><td>Flashlight on: +25 % · caught in the Hush: +30 %</td></tr>
           <tr><td>Hearing</td><td>Sprinting 20 m · jogging 6 m (Runners: silent) · crouching silent · bottle 22 m · car alarm 40 m · cracked terminal 50 m</td></tr>
-          <tr><td>Chase</td><td>A drone that sees you calls every idle drone within 60 m. It gives up 3.5 s after losing sight of you</td></tr>
+          <tr><td>Chase</td><td>A drone that sees you calls every idle drone within 60 m. It gives up 3 s after losing sight of you</td></tr>
           <tr><td>Safe from drones</td><td>Inside any base · hidden under a car · 6 s after a respawn · near your squad's rewired drone</td></tr>
           <tr><td>Caught (1.5 m)</td><td>Back to your base, stunned 3.5 s, −40 % battery, −40 points</td></tr>
         </table>
@@ -289,7 +289,7 @@
         <ol>
           <li><b>Crack terminals</b> (glowing cyan pillars) with <kbd>E</kbd>. Each one gives your squad <b>one letter</b> of the passphrase. Most answers are hidden somewhere <b>out in the city</b>.</li>
           <li>Unscramble the letters and enter the phrase at the <b>Nexus Core</b> in the centre.</li>
-          <li>Then <b>hold the Core</b> (90 s, longer if you're missing letters) with more of your squad than any rival squad. The first finished upload wins.</li>
+          <li>Then <b>hold the Core</b> (75 s, longer if you're missing letters) with more of your squad than any rival squad. The first finished upload wins.</li>
           <li><b>Drones</b> see your light and hear you sprint. Crouch, go dark, stay still. Your base is safe.</li>
         </ol>
         <button type="button" class="help-open">Open the field manual (all controls &amp; tricks) · <kbd>H</kbd> in game</button>
